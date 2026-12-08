@@ -4,12 +4,12 @@ Goal: a free, public Linux replacement for be quiet! **IO Center** for the
 **be quiet! Light Mount** (USB `373f:0002`), with a **CLI** and a **GUI**,
 well documented and with a clear notice about AI assistance.
 
-Status (2026-11-23): **phases 0–6 done for the reference keyboard** (CLI,
-GUI, background service, install script, docs); **0.1.0, 0.2.0 and 0.2.1
-released** on GitHub (0.2.0: profiles, IO Center import, effect preview,
-layouts, JSON, completions, fuzzing; see below). 0.2.2 prepared: a security
-update of a dependency (url, RUSTSEC-2026-0592). 0.3.0 prepared: ANSI
-keyboards, experimental (see below). The AUR package waits:
+Status (2026-12-09): **phases 0–6 done for the reference keyboard** (CLI,
+GUI, background service, install script, docs); **0.1.0 to 0.3.0 tagged**
+(0.2.0: profiles, IO Center import, effect preview, layouts, JSON,
+completions, fuzzing; 0.3.0: ANSI keyboards, experimental; see below). 0.3.1
+prepared: a security update of serde_json (RUSTSEC-2026-0649,
+RUSTSEC-2026-0650). The AUR package waits:
 registering on aur.archlinux.org is not possible at the moment (2026-11-02).
 
 ## 0.3.0
@@ -38,7 +38,7 @@ keyboard.
   `00 00`?) and `quietlinux calibrate` (110 keys, 0 mismatches)
 - [ ] After a confirmation: drop "experimental" (`Form::experimental`), the
   notes and the docs' warnings
-- [ ] Release 0.3.0: push, tag `v0.3.0`, publish the draft release
+- [x] Release 0.3.0: tagged `v0.3.0` (2026-11-23)
 
 ## 0.2.0
 
@@ -422,10 +422,12 @@ GUI: Slint) and are checked in CI (`cargo deny`).
 - [x] First release (0.1.0, 2026-10-28), listed on GitHub
 - [x] Release 0.2.0 (2026-11-02), listed on GitHub
 - [x] Release 0.2.1 (2026-11-05), listed on GitHub
-- [ ] Release 0.2.2 (url 2.5.9 through Slint, RUSTSEC-2026-0592; not reachable from QuietLinux, as nothing asks a `blob:` address for its origin): push, tag `v0.2.2`, publish the draft release
+- [x] Release 0.2.2 (2026-11-23), tagged `v0.2.2`
+- [x] Release 0.3.0 (2026-11-23), tagged `v0.3.0`
+- [ ] Release 0.3.1 (serde_json 1.0.157: RUSTSEC-2026-0650, stack overflow on deeply nested JSON, reachable through the IO Center import, a crash only; RUSTSEC-2026-0649, `RawValue`, not used; serde 1.0.230 and pin-project-lite 0.2.19 in place of yanked versions): push, tag `v0.3.1`, publish the draft release
 - [ ] Slint 1.19 (needs Rust 1.95, the MSRV is 1.85): check whether it drops chrono (RUSTSEC-2026-0543, unmaintained) and spin_on/pin-utils (RUSTSEC-2026-0441), then remove their `deny.toml` exceptions
 - [ ] Try the .deb and .rpm (e.g. in an Ubuntu and a Fedora VM or container)
-- [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.0)
+- [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.1)
 - Not planned: AppImage, Flatpak (the udev rule and the background service need the host system)
 
 ## 7. Safety rules (apply to the whole project)

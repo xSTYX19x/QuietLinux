@@ -4,6 +4,30 @@ All notable changes to QuietLinux. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2026-12-09
+
+An update of serde_json, the library QuietLinux reads and writes JSON with,
+for two security advisories. QuietLinux itself is unchanged.
+
+### Security
+
+- serde_json is updated from 1.0.154 to 1.0.157. It fixes
+  [RUSTSEC-2026-0650](https://rustsec.org/advisories/RUSTSEC-2026-0650): a
+  deeply nested JSON document could overflow the stack while it was read. This
+  could affect QuietLinux: importing a crafted IO Center profile
+  (`quietlinux profile import` or the window's import button) could crash the
+  program. The crash could not change the keyboard or any files. Only a file
+  that you chose to import yourself could trigger it
+- It also fixes
+  [RUSTSEC-2026-0649](https://rustsec.org/advisories/RUSTSEC-2026-0649):
+  reading a `RawValue` from a map skipped the check that it is valid JSON.
+  QuietLinux does not use `RawValue` and was not affected
+
+### Changed
+
+- serde 1.0.230 and pin-project-lite 0.2.19 replace versions that were
+  withdrawn from crates.io (yanked)
+
 ## [0.3.0] - 2026-11-23
 
 ANSI keyboards, **experimental**. The ANSI US key map comes from
@@ -171,6 +195,7 @@ layout, firmware 2.3.0; other firmware versions are read-only unless
 - Website keys open only `http(s)` addresses, without a shell, at most one a
   second
 
+[0.3.1]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.1
 [0.3.0]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.0
 [0.2.2]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.2.2
 [0.2.1]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.2.1

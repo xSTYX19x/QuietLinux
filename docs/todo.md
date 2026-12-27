@@ -4,12 +4,13 @@ Goal: a free, public Linux replacement for be quiet! **IO Center** for the
 **be quiet! Light Mount** (USB `373f:0002`), with a **CLI** and a **GUI**,
 well documented and with a clear notice about AI assistance.
 
-Status (2026-12-09): **phases 0–6 done for the reference keyboard** (CLI,
-GUI, background service, install script, docs); **0.1.0 to 0.3.0 tagged**
+Status (2026-12-27): **phases 0–6 done for the reference keyboard** (CLI,
+GUI, background service, install script, docs); **0.1.0 to 0.3.1 tagged**
 (0.2.0: profiles, IO Center import, effect preview, layouts, JSON,
-completions, fuzzing; 0.3.0: ANSI keyboards, experimental; see below). 0.3.1
-prepared: a security update of serde_json (RUSTSEC-2026-0649,
-RUSTSEC-2026-0650). The AUR package waits:
+completions, fuzzing; 0.3.0: ANSI keyboards, experimental; see below; 0.3.1:
+a security update of serde_json, RUSTSEC-2026-0649 and RUSTSEC-2026-0650).
+0.3.2 prepared: the help and docs of Windows shortcuts corrected (issue #2), a
+yanked library replaced. The AUR package waits:
 registering on aur.archlinux.org is not possible at the moment (2026-11-02).
 
 ## 0.3.0
@@ -426,10 +427,11 @@ GUI: Slint) and are checked in CI (`cargo deny`).
 - [x] Release 0.2.1 (2026-11-05), listed on GitHub
 - [x] Release 0.2.2 (2026-11-23), tagged `v0.2.2`
 - [x] Release 0.3.0 (2026-11-23), tagged `v0.3.0`
-- [ ] Release 0.3.1 (serde_json 1.0.157: RUSTSEC-2026-0650, stack overflow on deeply nested JSON, reachable through the IO Center import, a crash only; RUSTSEC-2026-0649, `RawValue`, not used; serde 1.0.230 and pin-project-lite 0.2.19 in place of yanked versions): push, tag `v0.3.1`, publish the draft release
+- [x] Release 0.3.1 (2026-12-09), tagged `v0.3.1`; not listed on GitHub as of 2026-12-27 (0.3.2 contains its update of serde_json)
+- [ ] Release 0.3.2 (help and docs of Windows shortcuts, GitHub issue #2; owned_ttf_parser 0.25.3 in place of a yanked version, ab_glyph 0.2.33): push, wait for CI, tag `v0.3.2`, try and publish the draft release
 - [ ] Slint 1.19 (needs Rust 1.95, the MSRV is 1.85): check whether it drops chrono (RUSTSEC-2026-0543, unmaintained) and spin_on/pin-utils (RUSTSEC-2026-0441), then remove their `deny.toml` exceptions
 - [ ] Try the .deb and .rpm (e.g. in an Ubuntu and a Fedora VM or container)
-- [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.1)
+- [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.2)
 - Not planned: AppImage, Flatpak (the udev rule and the background service need the host system)
 
 ## 7. Safety rules (apply to the whole project)

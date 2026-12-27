@@ -4,7 +4,11 @@ All notable changes to QuietLinux. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
-## [0.3.2] - unreleased
+## [0.3.2] - 2026-12-27
+
+A correction of the help and the documentation of Windows shortcuts, and an
+update of two libraries the window is built with. What QuietLinux does is
+unchanged.
 
 ### Fixed
 
@@ -19,6 +23,15 @@ All notable changes to QuietLinux. The format follows
 
 - The documentation names `bind KEY website URL` as the binding for scripts that
   read the key presses: the keyboard reports the press and sends no key
+
+### Changed
+
+- owned_ttf_parser, a font library the window's decorations use, is updated
+  from 0.25.1 to 0.25.3: its authors withdrew (yanked) 0.25.1, and the
+  dependency check refuses withdrawn releases. The new version closes an access
+  that allowed unsafe use. ab_glyph, which uses it, is updated from 0.2.32 to
+  0.2.33 to match. Only the window (`quietlinux-gui`) contains them; the command
+  line and the background service do not
 
 ## [0.3.1] - 2026-12-09
 
@@ -211,6 +224,7 @@ layout, firmware 2.3.0; other firmware versions are read-only unless
 - Website keys open only `http(s)` addresses, without a shell, at most one a
   second
 
+[0.3.2]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.2
 [0.3.1]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.1
 [0.3.0]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.0
 [0.2.2]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.2.2

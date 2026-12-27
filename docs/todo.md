@@ -405,6 +405,8 @@ GUI: Slint) and are checked in CI (`cargo deny`).
 - [ ] 0.3.0: the broker as an optional mode (`install.sh --broker`)
 - [x] Website keys: `bind KEY website URL` (CLI, GUI, backup); the daemon listens to `11:02` and opens http(s) addresses with `xdg-open`
 - [ ] Find out whether the `11:02` event of a website or profile key carries the address or profile ID (the daemon reads the binding if not)
+- [x] Windows shortcuts: the keyboard sends the Calculator key itself for `calculator` (GitHub issue #2); `bind` help, usage-cli and protocol corrected (they said nothing happens on Linux)
+- [ ] Find out which of the other Windows shortcuts the keyboard sends as keys (interface 1, e.g. with `evtest`; not `shut-down`, `sleep` or `hibernate` with unsaved work), then list them in usage-cli and protocol
 - [ ] Other host-side actions: open file/folder (`04`/`05`, not captured); profile keys done (0.2.0)
 - [x] Reapply after replug/resume: `quietlinux-daemon` shows the per-key colors (or "off") from `lighting.toml` again; polls sysfs every 2 s, detects sleep by wall vs. monotonic clock
 - [x] systemd user service (`packaging/systemd/quietlinux-daemon.service`)

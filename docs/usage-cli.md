@@ -282,7 +282,7 @@ quietlinux bind --fn M2 profile gaming
 | `media ACTION` | `volume-up`, `volume-down`, `mute`, `mic-mute`, `next-track`, `previous-track`, `play-pause`, `stop` |
 | `mouse BUTTON` | `left`, `right`, `middle`, `forward`, `back` |
 | `lighting ACTION` | `next-effect`, `previous-effect`, `brighter`, `darker` |
-| `shortcut NAME` | Windows shortcuts (`calculator`, `task-manager`, `lock-pc`, …): IO Center performs them on Windows; on Linux nothing happens yet |
+| `shortcut NAME` | Windows shortcuts (`calculator`, `task-manager`, `lock-pc`, …). The keyboard may send a matching key itself: `calculator` sends the Calculator key, and the desktop may open its calculator. The others are not tested on Linux (careful with `shut-down`, `sleep` and `hibernate`: they may do what they say). QuietLinux does not perform them |
 | `macro ID` | a macro stored in the keyboard; `quietlinux info` lists their IDs. The keyboard plays it itself |
 | `website URL` | open a website (`http://` or `https://` and a host, at most 51 characters, no spaces or quotes). The keyboard only reports the press: the [background service](installation.md#background-service-optional) opens it |
 | `profile TARGET` | switch [profiles](#profile-list--save--switch--delete--import): `next`, `previous` or a profile's name. The keyboard only reports the press: the background service switches |
@@ -297,9 +297,12 @@ quietlinux bind --fn M2 profile gaming
   brighter/darker, Fn+←/→ previous/next effect.
 - `quietlinux info` lists all bindings that differ from the factory ones.
 - Macros are created with [`macro create`](#macro-list--show--create--edit--delete).
-- Not yet: opening files and folders, Windows shortcuts (performed on the PC;
-  their bindings are not captured or not done yet), cycling profiles, selecting
-  an effect, mouse double click and auto fire.
+- For a script of your own that reads the key presses (`quietlinux events`),
+  bind the key to `website URL`: the keyboard reports the press and sends no key
+  to the PC. If the background service runs, it opens the address as well.
+- Not yet: opening files and folders (performed on the PC; their bindings are
+  not captured), performing the Windows shortcuts the keyboard sends no key for,
+  cycling profiles, selecting an effect, mouse double click and auto fire.
 
 ## `macro list | show | create | edit | delete`
 

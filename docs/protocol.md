@@ -366,7 +366,7 @@ Action types and their data:
 | `04` | open folder | `[length][path, ASCII]` |
 | `05` | open file | `[length][path, ASCII]` |
 | `06` | open website | `[length][URL, ASCII]` [cap]; QuietLinux writes it (up to 51 characters, one packet as captured) and its background service opens it |
-| `07` | Windows shortcut | `[action]` (file explorer, calculator, task manager, lock, …) |
+| `07` | Windows shortcut | `[action]` (file explorer, calculator, task manager, lock, …); the keyboard sends a key itself for at least calculator, see below |
 | `08` | profile | `[action]`: 1 select (`[1][profile ID, 16 bytes]`: IO Center's UUID of the profile; QuietLinux writes the profile's name, zero-padded) [cap], 2 cycle, 3 next [cap], 4 previous [cap] |
 | `09` | backlight | `[action]`: 1 select effect (`[1][effect]`), 2 next effect, 3 previous effect, 4 brighter, 5 darker |
 | `0a` | macro | `[macro ID u16]` [cap] (IO Center Web's code suggests an action byte before the ID; the Windows app sends none) |
@@ -376,10 +376,18 @@ Action types and their data:
 Modifiers: `01` left Ctrl, `02` left Shift, `04` left Alt, `08` left Win,
 `10` right Ctrl, `20` right Shift, `40` right Alt, `80` right Win (HID bit order).
 
-Open folder/file/website, Windows shortcuts and probably macros run **on the
-host**: the keyboard only reports the key press (`11:02` ActionFired
-notification) and IO Center performs the action. On Linux this needs a
-background service.
+Open folder/file/website and profile actions run **on the host**: the keyboard
+only reports the key press (`11:02` ActionFired notification) and IO Center
+performs the action. On Linux this needs a background service. Macros are
+played by the keyboard ([`12` MACROS](#12-macros-cap)).
+
+Windows shortcuts are at least partly sent **by the keyboard**: with M1 bound to
+"calculator" (`07 02`) it sends the Calculator key to the PC, besides the
+`11:02` event. Reported by an owner (GitHub issue #2: firmware 2.3.0, French
+ISO, KDE Plasma opens KCalc), not captured by this project. The key is probably
+the consumer usage `0x192` (AL Calculator) on interface 1, whose report
+descriptor covers the consumer usages `0x00`–`0x23c` and the system controls
+power down, sleep and wake up. What the other shortcuts send is not known.
 
 Notifications: `11:01` BindingChanged, **`11:02` ActionFired** [cap], `11:03` ConfigChanged.
 
@@ -395,6 +403,7 @@ the action in the same format as in bindings. [cap] (layout matched with [web])
 | `6e 00 01 02 01`, `6f 00 01 02 02`, `70 00 01 02 03` | knob right (volume up), left (volume down), press (mute) |
 | `71 00 01 01 00 32`, `72 00 01 01 00 64` | the ISO keys `#` (HID usage `32`) and `<` (usage `64`) |
 | `02 00 00 02 04` | M1 bound to mic mute: state byte `00` here, `01` for every other key (meaning unknown) |
+| `02 00 01 07 02` | M1 bound to the Windows shortcut "calculator" (reported in issue #2, not captured here) |
 | `06 00 01 0a 02 00` | M5 bound to macro 2: then the keys of the macro follow as events, typed by the keyboard itself |
 | `5d 80 01 12` | Fn+Pause: game mode on/off, action type `12` (not in IO Center Web's table) |
 
@@ -624,6 +633,7 @@ background service switches them when a profile key is pressed.
 - What an ANSI keyboard reports for `07:01` (expected `00 00`), and its key map with `quietlinux calibrate`: ANSI is supported experimentally from bbossa's calibration.
 - Payload layouts of `10:07`/`10:08` (layer masks), `10:0b`/`10:0c` (playback), `11:04`/`11:05`, `11:06`, the `31` CONTROLS feature.
 - The `02 00 00` bytes of a macro's config; the purpose of `12:09` StartRecording when IO Center starts; whether a recording ends with the session.
+- Which Windows shortcuts (`07`) the keyboard sends as keys, and which ones only IO Center performs: only "calculator" is known (it sends the key).
 - Whether the `11:02` event of a website or "select profile" key carries the address or the profile ID (QuietLinux's background service reads the binding if not).
 - Polling rate, quick tap and LED calibration: IO Center for Windows has no settings for them on the Light Mount (fixed 1000 Hz; quick tap and calibration are for the TKL and the fans).
 - Everything marked **[web]** only: to be captured before use. See [todo.md](todo.md).

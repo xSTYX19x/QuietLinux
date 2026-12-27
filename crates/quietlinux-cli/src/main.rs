@@ -235,8 +235,12 @@ enum BindAction {
         #[arg(value_parser = one_of(settings::LightingAction::all(), settings::LightingAction::name))]
         action: settings::LightingAction,
     },
-    /// A Windows shortcut (calculator, task-manager, …): performed by IO Center on
-    /// Windows; on Linux nothing happens yet
+    /// A Windows shortcut (calculator, task-manager, …): the keyboard may send a
+    /// matching key itself; QuietLinux does not perform it
+    ///
+    /// Known so far: calculator sends the Calculator key, which the desktop may open
+    /// its calculator for. The others are not tested on Linux; be careful with
+    /// shut-down, sleep and hibernate, they may do what they say.
     Shortcut {
         #[arg(value_parser = one_of(settings::Shortcut::all(), settings::Shortcut::name))]
         name: settings::Shortcut,

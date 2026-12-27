@@ -4,6 +4,22 @@ All notable changes to QuietLinux. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.2] - unreleased
+
+### Fixed
+
+- The help of `quietlinux bind` and the documentation said that Windows
+  shortcuts (`bind KEY shortcut NAME`) do nothing on Linux. The keyboard sends a
+  key itself for at least one of them: `calculator` sends the Calculator key,
+  and the desktop may open its calculator
+  ([#2](https://github.com/xSTYX19x/QuietLinux/issues/2)). The others are not
+  tested on Linux. What `bind` writes to the keyboard is unchanged
+
+### Added
+
+- The documentation names `bind KEY website URL` as the binding for scripts that
+  read the key presses: the keyboard reports the press and sends no key
+
 ## [0.3.1] - 2026-12-09
 
 An update of serde_json, the library QuietLinux reads and writes JSON with,

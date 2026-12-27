@@ -384,8 +384,9 @@ played by the keyboard ([`12` MACROS](#12-macros-cap)).
 Windows shortcuts are at least partly sent **by the keyboard**: with M1 bound to
 "calculator" (`07 02`) it sends the Calculator key to the PC, besides the
 `11:02` event. Reported by an owner (GitHub issue #2: firmware 2.3.0, French
-ISO, KDE Plasma opens KCalc), not captured by this project. The key is probably
-the consumer usage `0x192` (AL Calculator) on interface 1, whose report
+ISO, KDE Plasma opens KCalc) and confirmed on the reference keyboard with
+Fn+M2 (2026-12-27); the report itself is not captured. The key is probably the
+consumer usage `0x192` (AL Calculator) on interface 1, whose report
 descriptor covers the consumer usages `0x00`–`0x23c` and the system controls
 power down, sleep and wake up. What the other shortcuts send is not known.
 

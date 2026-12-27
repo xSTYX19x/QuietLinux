@@ -5,12 +5,12 @@ Goal: a free, public Linux replacement for be quiet! **IO Center** for the
 well documented and with a clear notice about AI assistance.
 
 Status (2026-12-27): **phases 0–6 done for the reference keyboard** (CLI,
-GUI, background service, install script, docs); **0.1.0 to 0.3.1 tagged**
+GUI, background service, install script, docs); **0.1.0 to 0.3.2 tagged**
 (0.2.0: profiles, IO Center import, effect preview, layouts, JSON,
 completions, fuzzing; 0.3.0: ANSI keyboards, experimental; see below; 0.3.1:
-a security update of serde_json, RUSTSEC-2026-0649 and RUSTSEC-2026-0650).
-0.3.2 prepared: the help and docs of Windows shortcuts corrected (issue #2), a
-yanked library replaced. The AUR package waits:
+a security update of serde_json, RUSTSEC-2026-0649 and RUSTSEC-2026-0650;
+0.3.2: the help and docs of Windows shortcuts corrected, GitHub issue #2, and a
+yanked library replaced). The AUR package waits:
 registering on aur.archlinux.org is not possible at the moment (2026-11-02).
 
 ## 0.3.0
@@ -406,7 +406,7 @@ GUI: Slint) and are checked in CI (`cargo deny`).
 - [ ] 0.3.0: the broker as an optional mode (`install.sh --broker`)
 - [x] Website keys: `bind KEY website URL` (CLI, GUI, backup); the daemon listens to `11:02` and opens http(s) addresses with `xdg-open`
 - [ ] Find out whether the `11:02` event of a website or profile key carries the address or profile ID (the daemon reads the binding if not)
-- [x] Windows shortcuts: the keyboard sends the Calculator key itself for `calculator` (GitHub issue #2); `bind` help, usage-cli and protocol corrected (they said nothing happens on Linux)
+- [x] Windows shortcuts: the keyboard sends the Calculator key itself for `calculator` (GitHub issue #2; confirmed on the reference keyboard, 2026-12-27); `bind` help, usage-cli and protocol corrected (they said nothing happens on Linux)
 - [ ] Find out which of the other Windows shortcuts the keyboard sends as keys (interface 1, e.g. with `evtest`; not `shut-down`, `sleep` or `hibernate` with unsaved work), then list them in usage-cli and protocol
 - [ ] Other host-side actions: open file/folder (`04`/`05`, not captured); profile keys done (0.2.0)
 - [x] Reapply after replug/resume: `quietlinux-daemon` shows the per-key colors (or "off") from `lighting.toml` again; polls sysfs every 2 s, detects sleep by wall vs. monotonic clock
@@ -427,8 +427,8 @@ GUI: Slint) and are checked in CI (`cargo deny`).
 - [x] Release 0.2.1 (2026-11-05), listed on GitHub
 - [x] Release 0.2.2 (2026-11-23), tagged `v0.2.2`
 - [x] Release 0.3.0 (2026-11-23), tagged `v0.3.0`
-- [x] Release 0.3.1 (2026-12-09), tagged `v0.3.1`; not listed on GitHub as of 2026-12-27 (0.3.2 contains its update of serde_json)
-- [ ] Release 0.3.2 (help and docs of Windows shortcuts, GitHub issue #2; owned_ttf_parser 0.25.3 in place of a yanked version, ab_glyph 0.2.33): push, wait for CI, tag `v0.3.2`, try and publish the draft release
+- [x] Release 0.3.1 (2026-12-09), listed on GitHub (2026-12-27)
+- [x] Release 0.3.2 (2026-12-27), tagged `v0.3.2`; the archive tried on the reference keyboard: command line, calculator key, window
 - [ ] Slint 1.19 (needs Rust 1.95, the MSRV is 1.85): check whether it drops chrono (RUSTSEC-2026-0543, unmaintained) and spin_on/pin-utils (RUSTSEC-2026-0441), then remove their `deny.toml` exceptions
 - [ ] Try the .deb and .rpm (e.g. in an Ubuntu and a Fedora VM or container)
 - [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.2)

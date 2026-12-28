@@ -1077,12 +1077,11 @@ dependencies = [
 
 [[package]]
 name = "field-offset"
-version = "0.3.6"
+version = "0.3.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "38e2275cc4e4fc009b0669731a1e5ab7ebf11f469eaede2bab9309a5b4d6057f"
+checksum = "ad8997c5852f91b33ca373ba3682ce7bb3f17e42f92b801a138cd9ecec0b596c"
 dependencies = [
  "memoffset",
- "rustc_version",
 ]
 
 [[package]]
@@ -3303,7 +3302,7 @@ checksum = "d55d956fa96f5ec02be2e13af0e20391a5aa83d6a074e3ad368959d0fab299ea"
 
 [[package]]
 name = "qlcap"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "clap",
  "quietlinux-core",
@@ -3326,7 +3325,7 @@ dependencies = [
 
 [[package]]
 name = "quietlinux-cli"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "clap",
  "clap_complete",
@@ -3336,7 +3335,7 @@ dependencies = [
 
 [[package]]
 name = "quietlinux-core"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "miniz_oxide 0.9.1",
  "rustix 1.1.6",
@@ -3347,7 +3346,7 @@ dependencies = [
 
 [[package]]
 name = "quietlinux-daemon"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "clap",
  "quietlinux-core",
@@ -3355,7 +3354,7 @@ dependencies = [
 
 [[package]]
 name = "quietlinux-gui"
-version = "0.3.2"
+version = "0.3.3"
 dependencies = [
  "clap",
  "quietlinux-core",
@@ -5461,9 +5460,9 @@ dependencies = [
 
 [[package]]
 name = "zbus"
-version = "5.19.0"
+version = "5.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5db4be7c075cb421e4b7ee645541604239bd243ba7c357511f4ff3a74b555907"
+checksum = "2da099b19fd41254aef284ef9072100ec53f8f456bad64bd819155c333253b0b"
 dependencies = [
  "async-broadcast",
  "async-executor",
@@ -5496,9 +5495,9 @@ dependencies = [
 
 [[package]]
 name = "zbus_macros"
-version = "5.19.0"
+version = "5.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2990635d09ade6df1868f72f8cac69a876a90981e8bd3c40b1be413f8dc88f40"
+checksum = "6dc816465340e04d4ee24d162b2884cc783a034fa2ab235a7542a6cc6250abdb"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",

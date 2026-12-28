@@ -4,6 +4,30 @@ All notable changes to QuietLinux. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.3] - 2026-12-28
+
+An update of zbus, the library the window uses to talk to the desktop over
+D-Bus, for a security advisory. QuietLinux itself is unchanged.
+
+### Security
+
+- zbus is updated from 5.19.0 to 5.19.1. It fixes
+  [RUSTSEC-2026-0724](https://rustsec.org/advisories/RUSTSEC-2026-0724): a
+  message with a header field or flag that zbus did not know ended the
+  program's connection to D-Bus. This could affect the window
+  (`quietlinux-gui`): another program running in your session could make the
+  file chooser fail ("the file chooser did not answer"), and the window could
+  stop following the desktop's settings, such as dark mode, until it was
+  restarted. It could not change the keyboard or any files. The command line
+  and the background service do not contain zbus
+
+### Changed
+
+- field-offset, a library Slint uses, is updated from 0.3.6 to 0.3.8: its
+  authors withdrew (yanked) 0.3.6, and the dependency check refuses withdrawn
+  releases. The new version checks that the references it makes are aligned.
+  Only the window contains it
+
 ## [0.3.2] - 2026-12-27
 
 A correction of the help and the documentation of Windows shortcuts, and an
@@ -224,6 +248,7 @@ layout, firmware 2.3.0; other firmware versions are read-only unless
 - Website keys open only `http(s)` addresses, without a shell, at most one a
   second
 
+[0.3.3]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.3
 [0.3.2]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.2
 [0.3.1]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.1
 [0.3.0]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.0

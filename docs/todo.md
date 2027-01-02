@@ -4,15 +4,17 @@ Goal: a free, public Linux replacement for be quiet! **IO Center** for the
 **be quiet! Light Mount** (USB `373f:0002`), with a **CLI** and a **GUI**,
 well documented and with a clear notice about AI assistance.
 
-Status (2026-12-28): **phases 0–6 done for the reference keyboard** (CLI,
-GUI, background service, install script, docs); **0.1.0 to 0.3.2 tagged**
+Status (2027-01-02): **phases 0–6 done for the reference keyboard** (CLI,
+GUI, background service, install script, docs); **0.1.0 to 0.3.3 tagged**
 (0.2.0: profiles, IO Center import, effect preview, layouts, JSON,
 completions, fuzzing; 0.3.0: ANSI keyboards, experimental; see below; 0.3.1:
 a security update of serde_json, RUSTSEC-2026-0649 and RUSTSEC-2026-0650;
 0.3.2: the help and docs of Windows shortcuts corrected, GitHub issue #2, and a
-yanked library replaced). 0.3.3 prepared: a security update of zbus
-(RUSTSEC-2026-0724), and a yanked library replaced. The AUR package waits:
-registering on aur.archlinux.org is not possible at the moment (2026-11-02).
+yanked library replaced; 0.3.3: a security update of zbus, RUSTSEC-2026-0724,
+and a yanked library replaced). 0.3.4 prepared: a security update of zbus and
+zvariant (RUSTSEC-2026-0740, RUSTSEC-2026-0741, RUSTSEC-2026-0752). The AUR
+package waits: registering on aur.archlinux.org is not possible at the moment
+(2026-11-02).
 
 ## 0.3.0
 
@@ -430,10 +432,11 @@ GUI: Slint) and are checked in CI (`cargo deny`).
 - [x] Release 0.3.0 (2026-11-23), tagged `v0.3.0`
 - [x] Release 0.3.1 (2026-12-09), listed on GitHub (2026-12-27)
 - [x] Release 0.3.2 (2026-12-27), tagged `v0.3.2`; the archive tried on the reference keyboard: command line, calculator key, window
-- [ ] Release 0.3.3 (zbus 5.19.1: RUSTSEC-2026-0724, a message with an unknown header field or flag ends the connection to D-Bus; reachable in the window only, from programs in the same session: the file chooser fails, desktop settings are no longer followed; field-offset 0.3.8 in place of a yanked version): push, tag `v0.3.3`, publish the draft release
+- [x] Release 0.3.3 (2026-12-28), tagged `v0.3.3` (zbus 5.19.1: RUSTSEC-2026-0724, a message with an unknown header field or flag ends the connection to D-Bus; reachable in the window only, from programs in the same session: the file chooser fails, desktop settings are no longer followed; field-offset 0.3.8 in place of a yanked version)
+- [ ] Release 0.3.4 (zbus 5.19.3, zvariant 5.15.3: RUSTSEC-2026-0740 and RUSTSEC-2026-0741, an invalid message ends the connection to D-Bus or a crafted one takes up memory; reachable in the window only, from programs in the same session; RUSTSEC-2026-0752, a deadlock in D-Bus services, does not affect the window): push, tag `v0.3.4`, publish the draft release
 - [ ] Slint 1.19 (needs Rust 1.95, the MSRV is 1.85): check whether it drops chrono (RUSTSEC-2026-0543, unmaintained) and spin_on/pin-utils (RUSTSEC-2026-0441), then remove their `deny.toml` exceptions
 - [ ] Try the .deb and .rpm (e.g. in an Ubuntu and a Fedora VM or container)
-- [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.3)
+- [ ] Publish the AUR package (registration on aur.archlinux.org closed as of 2026-11-02; the PKGBUILD is ready for 0.3.4)
 - Not planned: AppImage, Flatpak (the udev rule and the background service need the host system)
 
 ## 7. Safety rules (apply to the whole project)

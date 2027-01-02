@@ -4,6 +4,27 @@ All notable changes to QuietLinux. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.4] - 2027-01-02
+
+An update of zbus, the library the window uses to talk to the desktop over
+D-Bus, for three security advisories. QuietLinux itself is unchanged.
+
+### Security
+
+- zbus is updated from 5.19.1 to 5.19.3, and zvariant, the part of it that reads
+  the data in messages, from 5.15.1 to 5.15.3. Only the window
+  (`quietlinux-gui`) contains them; the command line and the background service
+  do not. None of this could change the keyboard or any files. Fixed are:
+  - [RUSTSEC-2026-0740](https://rustsec.org/advisories/RUSTSEC-2026-0740) and
+    [RUSTSEC-2026-0741](https://rustsec.org/advisories/RUSTSEC-2026-0741): an
+    invalid message could end the program's connection to D-Bus, and a crafted
+    one could take up a lot of memory. Another program running in your session
+    could make the file chooser fail this way, or make the window stop following
+    the desktop's settings, such as dark mode, until it was restarted
+  - [RUSTSEC-2026-0752](https://rustsec.org/advisories/RUSTSEC-2026-0752): a
+    deadlock in programs that offer services over D-Bus. The window offers none,
+    so it was not affected
+
 ## [0.3.3] - 2026-12-28
 
 An update of zbus, the library the window uses to talk to the desktop over
@@ -248,6 +269,7 @@ layout, firmware 2.3.0; other firmware versions are read-only unless
 - Website keys open only `http(s)` addresses, without a shell, at most one a
   second
 
+[0.3.4]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.4
 [0.3.3]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.3
 [0.3.2]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.2
 [0.3.1]: https://github.com/xSTYX19x/QuietLinux/releases/tag/v0.3.1
